@@ -1,0 +1,756 @@
+/* ============================================================
+   AS STUDIO — ABOUT PAGE (REDESIGNED)
+   Matches main site theme + new card design
+============================================================ */
+
+
+/* ===== BACK BUTTON ===== */
+.about-back-btn {
+    position: fixed;
+    top: 22px;
+    left: 22px;
+    z-index: 1000;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 10px 16px;
+    color: var(--ink);
+    background: var(--nav-bg);
+    border: 1px solid var(--line-hot);
+    border-radius: var(--r-sm);
+    font: 700 13px/1 var(--font-body);
+    text-decoration: none;
+    box-shadow:
+        inset 0 1px 0 var(--rim),
+        0 4px 0 var(--slab-edge),
+        0 12px 24px -10px var(--glow);
+    -webkit-backdrop-filter: blur(14px) saturate(160%);
+    backdrop-filter: blur(14px) saturate(160%);
+    transition: transform 0.2s var(--ease), box-shadow 0.2s var(--ease);
+}
+
+.about-back-btn:hover {
+    color: var(--ion);
+    transform: translateY(-2px);
+    box-shadow:
+        inset 0 1px 0 var(--rim),
+        0 6px 0 var(--slab-edge),
+        0 16px 30px -10px var(--glow);
+}
+
+.about-back-btn svg {
+    width: 16px;
+    height: 16px;
+    flex-shrink: 0;
+}
+
+@media (max-width: 640px) {
+    .about-back-btn {
+        top: 16px;
+        left: 16px;
+        padding: 8px 12px;
+        font-size: 12px;
+    }
+
+    .about-back-btn span {
+        display: none;
+    }
+
+    .about-back-btn svg {
+        width: 18px;
+        height: 18px;
+    }
+}
+
+
+/* ===== PAGE WRAPPER ===== */
+.about-page {
+    position: relative;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 40px 6% 0;
+}
+
+
+/* ===== HEADER ===== */
+.about-header {
+    text-align: center;
+    padding: 100px 0 40px;
+}
+
+.about-header-content {
+    max-width: 750px;
+    margin: 0 auto;
+}
+
+.about-header .eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+    color: var(--ion);
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    margin-bottom: 22px;
+    padding: 7px 15px 7px 12px;
+    border: 1px solid var(--ion-30);
+    border-radius: 999px;
+    background: var(--ion-12);
+}
+
+.about-header .eyebrow span {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--ion);
+    box-shadow: 0 0 10px var(--ion);
+    animation: dotPulse 2s ease-in-out infinite;
+}
+
+.about-header h1 {
+    font-size: clamp(32px, 5vw, 58px);
+    line-height: 1.1;
+    letter-spacing: -0.04em;
+    margin: 0 0 24px;
+    color: var(--ink);
+    font-family: var(--font-head);
+    font-weight: 800;
+}
+
+.about-header h1 em {
+    font-style: normal;
+    display: block;
+    background: linear-gradient(100deg, var(--ion), var(--iris), var(--rose), var(--ion));
+    background-size: 200% 100%;
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    animation: sheen 9s linear infinite;
+}
+
+.about-header p {
+    color: var(--muted);
+    font-size: 16px;
+    line-height: 1.85;
+    max-width: 640px;
+    margin: 0 auto;
+}
+
+
+/* ===== INTRO CARD ===== */
+.about-intro-section {
+    padding: 20px 0 60px;
+}
+
+.about-intro-card {
+    position: relative;
+    padding: 50px 48px 40px;
+    background: var(--slab);
+    border: 1px solid var(--line);
+    border-radius: var(--r-slab);
+    box-shadow: inset 0 1px 0 var(--rim), 0 6px 0 -1px var(--slab-edge), var(--lift);
+    overflow: hidden;
+}
+
+.about-intro-card::before {
+    content: "";
+    position: absolute;
+    top: -1px;
+    left: 10%;
+    right: 10%;
+    height: 2px;
+    background: linear-gradient(90deg, transparent, var(--ion), var(--iris), transparent);
+    opacity: 0.7;
+    border-radius: 2px;
+}
+
+.intro-quote {
+    position: absolute;
+    top: 8px;
+    left: 34px;
+    font-family: Georgia, serif;
+    font-size: 8rem;
+    font-weight: 600;
+    color: var(--ion);
+    opacity: 0.15;
+    line-height: 1;
+    user-select: none;
+    pointer-events: none;
+}
+
+.intro-tag {
+    position: relative;
+    display: inline-block;
+    font-size: 11px;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    font-weight: 700;
+    color: var(--ion);
+    padding: 6px 16px;
+    border: 1px solid var(--ion-30);
+    border-radius: 50px;
+    margin-bottom: 24px;
+    background: var(--ion-12);
+}
+
+.intro-tag::before {
+    content: "•";
+    margin-right: 8px;
+    color: var(--ion);
+}
+
+.intro-desc {
+    position: relative;
+    max-width: 780px;
+}
+
+.intro-toggle {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    opacity: 0;
+    pointer-events: none;
+}
+
+.intro-text {
+    position: relative;
+    font-size: 15px;
+    line-height: 1.9;
+    color: var(--ink);
+    display: -webkit-box;
+    -webkit-line-clamp: 4;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+    margin-bottom: 8px;
+}
+
+.intro-toggle:checked ~ .intro-text {
+    -webkit-line-clamp: unset;
+    display: block;
+    overflow: visible;
+}
+
+.intro-text::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: 40px;
+    background: linear-gradient(to bottom, transparent, var(--slab-flat));
+    pointer-events: none;
+}
+
+.intro-toggle:checked ~ .intro-text::after {
+    display: none;
+}
+
+.intro-more-btn {
+    display: inline-block;
+    margin-top: 12px;
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    color: var(--ion);
+    cursor: pointer;
+    border-bottom: 1px solid var(--ion-30);
+    padding-bottom: 3px;
+    user-select: none;
+    transition: color 0.2s, border-color 0.2s;
+}
+
+.intro-more-btn:hover {
+    color: var(--iris);
+    border-color: var(--iris);
+}
+
+.intro-more-btn .less-text { display: none; }
+.intro-more-btn .more-text { display: inline; }
+
+.intro-toggle:checked ~ .intro-more-btn .less-text { display: inline; }
+.intro-toggle:checked ~ .intro-more-btn .more-text { display: none; }
+
+.intro-signature {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin-top: 30px;
+    padding-top: 20px;
+    border-top: 1px solid var(--line);
+}
+
+.sig-line {
+    width: 40px;
+    height: 2px;
+    background: var(--grad);
+}
+
+.sig-name {
+    font-family: var(--font-head);
+    font-size: 13px;
+    font-weight: 800;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--ink);
+}
+
+.sig-name span {
+    color: var(--ion);
+}
+
+
+/* ============================================================
+   TEAM SECTION — NEW CARD DESIGN
+============================================================ */
+
+.team-section {
+    padding: 40px 0 80px;
+}
+
+.team-heading {
+    text-align: center;
+    margin-bottom: 50px;
+}
+
+.team-heading .eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+    color: var(--ion);
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    margin-bottom: 18px;
+    padding: 7px 15px 7px 12px;
+    border: 1px solid var(--ion-30);
+    border-radius: 999px;
+    background: var(--ion-12);
+}
+
+.team-heading .eyebrow span {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--ion);
+    box-shadow: 0 0 10px var(--ion);
+    animation: dotPulse 2s ease-in-out infinite;
+}
+
+.team-heading h2 {
+    font-size: clamp(28px, 4vw, 46px);
+    line-height: 1.15;
+    color: var(--ink);
+    font-family: var(--font-head);
+    font-weight: 800;
+    margin: 0;
+}
+
+.team-heading h2 em {
+    font-style: normal;
+    background: var(--grad);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+}
+
+
+/* --- Grid --- */
+.team-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 32px;
+    perspective: 1500px;
+}
+
+
+/* --- CARD --- */
+.team-card {
+    position: relative;
+    background: var(--slab);
+    border: 1px solid var(--line);
+    border-radius: 24px;
+    box-shadow:
+        inset 0 1px 0 var(--rim),
+        0 6px 0 -1px var(--slab-edge),
+        var(--lift);
+    overflow: hidden;
+    transition:
+        transform 0.45s var(--ease),
+        box-shadow 0.4s ease,
+        border-color 0.3s ease;
+    isolation: isolate;
+}
+
+/* Glowing top filament */
+.team-card::before {
+    content: "";
+    position: absolute;
+    top: -1px;
+    left: 15%;
+    right: 15%;
+    height: 2px;
+    background: linear-gradient(90deg, transparent, var(--ion), var(--iris), transparent);
+    opacity: 0.7;
+    border-radius: 2px;
+    z-index: 5;
+    transition: opacity 0.3s ease, left 0.4s ease, right 0.4s ease;
+}
+
+/* Hover glow behind card */
+.team-card::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(
+        80% 60% at 50% 0%,
+        var(--ion-12),
+        transparent 60%
+    );
+    opacity: 0;
+    pointer-events: none;
+    z-index: 1;
+    transition: opacity 0.5s ease;
+}
+
+.team-card:hover {
+    transform: translateY(-10px);
+    border-color: var(--line-hot);
+    box-shadow:
+        inset 0 1px 0 var(--rim),
+        0 12px 0 -1px var(--slab-edge),
+        0 40px 70px -24px rgba(0, 0, 0, 0.9),
+        0 0 50px -12px var(--glow);
+}
+
+.team-card:hover::before {
+    opacity: 1;
+    left: 5%;
+    right: 5%;
+}
+
+.team-card:hover::after {
+    opacity: 1;
+}
+
+
+/* ============================================================
+   PHOTO — FIXED (Full face visible, no crop)
+============================================================ */
+
+.team-photo {
+    position: relative;
+    height: 380px;
+    overflow: hidden;
+    background: linear-gradient(160deg, var(--iris-30), var(--ion-12));
+    border-radius: 24px 24px 0 0;
+    z-index: 2;
+}
+
+.team-photo img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center 20%;   /* ✅ Face poora visible */
+    display: block;
+    transition: transform 0.7s var(--ease);
+    position: relative;
+    z-index: 2;
+}
+
+.team-card:hover .team-photo img {
+    transform: scale(1.06);
+}
+
+/* Gradient fade at bottom of photo */
+.team-photo::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: 45%;
+    background: linear-gradient(to top, var(--slab-flat) 0%, transparent 100%);
+    pointer-events: none;
+    z-index: 3;
+}
+
+/* Fallback placeholder (agar image missing ho) */
+.photo-placeholder {
+    position: absolute;
+    inset: 0;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    z-index: 1;
+}
+
+.photo-placeholder span {
+    width: 130px;
+    height: 130px;
+    display: grid;
+    place-items: center;
+    border-radius: 50%;
+    background: var(--slab-flat);
+    border: 2px solid var(--ion-55);
+    box-shadow: 0 0 50px var(--glow);
+    font-family: var(--font-head);
+    font-size: 56px;
+    font-weight: 800;
+    background: var(--grad);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    filter: drop-shadow(0 0 20px var(--glow));
+}
+
+.team-photo.photo-fallback .photo-placeholder {
+    display: flex;
+}
+
+
+/* ============================================================
+   INFO — Bottom half of card
+============================================================ */
+
+.team-info {
+    position: relative;
+    padding: 4px 28px 30px;
+    margin-top: -50px;
+    z-index: 4;
+}
+
+.team-info h3 {
+    font-size: 26px;
+    font-family: var(--font-head);
+    font-weight: 800;
+    letter-spacing: -0.5px;
+    color: var(--ink);
+    margin: 0 0 8px;
+    line-height: 1.1;
+}
+
+.team-role {
+    display: inline-block;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 2.5px;
+    text-transform: uppercase;
+    color: var(--ion);
+    padding: 5px 12px;
+    border: 1px solid var(--ion-30);
+    border-radius: 999px;
+    background: var(--ion-12);
+    margin-bottom: 18px;
+}
+
+.team-line {
+    width: 50px;
+    height: 2px;
+    background: var(--grad);
+    margin-bottom: 16px;
+}
+
+.team-info p {
+    color: var(--muted);
+    font-size: 14px;
+    line-height: 1.85;
+    margin: 0;
+}
+
+
+/* ===== FOOTER ===== */
+footer {
+    padding: 40px 6%;
+    border-top: 1px solid var(--line);
+    background: linear-gradient(to top, var(--bg-2), transparent);
+}
+
+.footer-content {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+    flex-wrap: wrap;
+    color: var(--muted);
+    font-size: 13px;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+
+/* ============================================================
+   RESPONSIVE — TABLET
+============================================================ */
+
+@media (max-width: 900px) {
+    .about-header {
+        padding: 80px 0 30px;
+    }
+
+    .about-header h1 {
+        font-size: clamp(28px, 4.5vw, 42px);
+    }
+
+    .about-intro-card {
+        padding: 40px 32px 32px;
+    }
+
+    .intro-quote {
+        font-size: 6rem;
+        left: 24px;
+    }
+
+    .team-grid {
+        grid-template-columns: 1fr;
+        gap: 28px;
+    }
+
+    .team-photo {
+        height: 420px;
+    }
+
+    .team-photo img {
+        object-position: center 15%;
+    }
+}
+
+
+/* ============================================================
+   RESPONSIVE — MOBILE
+============================================================ */
+
+@media (max-width: 640px) {
+
+    .about-page {
+        padding: 20px 5% 0;
+    }
+
+    .about-header {
+        padding: 70px 0 30px;
+    }
+
+    .about-header h1 {
+        font-size: 28px;
+        letter-spacing: -0.02em;
+        margin-bottom: 18px;
+    }
+
+    .about-header p {
+        font-size: 14px;
+    }
+
+    .about-intro-card {
+        padding: 35px 22px 26px;
+        border-radius: 20px;
+    }
+
+    .intro-quote {
+        font-size: 5rem;
+        left: 16px;
+        top: 4px;
+    }
+
+    .intro-tag {
+        font-size: 10px;
+        letter-spacing: 3px;
+        padding: 5px 14px;
+    }
+
+    .intro-text {
+        font-size: 14px;
+        line-height: 1.8;
+        -webkit-line-clamp: 3;
+    }
+
+    .intro-signature {
+        margin-top: 22px;
+        padding-top: 16px;
+        gap: 10px;
+    }
+
+    .sig-name {
+        font-size: 11px;
+        letter-spacing: 2px;
+    }
+
+    .team-heading {
+        margin-bottom: 30px;
+    }
+
+    .team-heading h2 {
+        font-size: 26px;
+    }
+
+    .team-grid {
+        gap: 20px;
+    }
+
+    .team-card {
+        border-radius: 20px;
+    }
+
+    .team-photo {
+        height: 340px;
+        border-radius: 20px 20px 0 0;
+    }
+
+    .team-photo img {
+        object-position: center 15%;
+    }
+
+    .photo-placeholder span {
+        width: 100px;
+        height: 100px;
+        font-size: 44px;
+    }
+
+    .team-info {
+        padding: 4px 22px 24px;
+        margin-top: -44px;
+    }
+
+    .team-info h3 {
+        font-size: 22px;
+    }
+
+    .team-role {
+        font-size: 10px;
+        letter-spacing: 1.5px;
+        padding: 4px 10px;
+    }
+
+    .team-info p {
+        font-size: 13px;
+    }
+
+    footer {
+        padding: 30px 5%;
+    }
+
+    .footer-content {
+        flex-direction: column;
+        text-align: center;
+        gap: 10px;
+        font-size: 12px;
+    }
+}
+
+
+/* ============================================================
+   SMALL MOBILE
+============================================================ */
+
+@media (max-width: 400px) {
+    .about-header h1 {
+        font-size: 24px;
+    }
+
+    .team-photo {
+        height: 300px;
+    }
+
+    .team-info h3 {
+        font-size: 20px;
+    }
+}
